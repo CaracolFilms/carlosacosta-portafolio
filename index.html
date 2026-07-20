@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carlos Acosta — Realizador Audiovisual & Fotógrafo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0a0b;
+    --bg-alt: #121214;
+    --ink: #edeae2;
+    --ink-dim: #9a978f;
+    --red: #c4172c;
+    --line: #2a2a2c;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Archivo', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  ::selection{ background: var(--red); color: var(--ink); }
+
+  h1,h2,h3{ font-family:'Anton', sans-serif; text-transform: uppercase; letter-spacing: 0.01em; font-weight:400; }
+
+  .mono{ font-family:'JetBrains Mono', monospace; letter-spacing: 0.03em; }
+
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  a{ color: inherit; text-decoration: none; }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position: fixed; top:0; left:0; right:0; z-index: 100;
+    display:flex; align-items:center; justify-content: space-between;
+    padding: 22px 32px;
+    mix-blend-mode: difference;
+  }
+  .nav .mark{ font-family:'Anton', sans-serif; font-size: 15px; letter-spacing: 0.08em; }
+  .nav .tc{ font-size: 11px; color: var(--ink); opacity:.7; display:none; }
+  @media(min-width:720px){ .nav .tc{ display:block; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height: 100vh;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    position: relative;
+    padding: 140px 0 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-frame{
+    position:absolute; inset: 24px; border:1px solid rgba(237,234,226,0.18);
+    pointer-events:none;
+  }
+  .hero-frame::before, .hero-frame::after{
+    content:''; position:absolute; width:14px; height:14px;
+    border-color: var(--red); border-style: solid;
+  }
+  .hero-frame::before{ top:-1px; left:-1px; border-width: 2px 0 0 2px; }
+  .hero-frame::after{ bottom:-1px; right:-1px; border-width: 0 2px 2px 0; }
+
+  .hero-corner{
+    position:absolute; font-size: 11px; color: var(--ink-dim);
+  }
+  .hero-corner.tl{ top:44px; left:44px; }
+  .hero-corner.tr{ top:44px; right:44px; text-align:right; }
+
+  .hero-body{ padding: 0 32px 90px; }
+  .hero-year{ color: var(--red); font-size: 15px; margin-bottom: 6px; }
+  .hero-title{
+    font-size: clamp(58px, 11vw, 168px);
+    line-height: 0.86;
+    margin-bottom: 18px;
+  }
+  .hero-sub{
+    display:flex; flex-wrap:wrap; gap: 10px 28px;
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ink-dim); border-top: 1px solid var(--line); padding-top: 18px; margin-top: 14px;
+    max-width: 720px;
+  }
+  .hero-sub span:not(:last-child)::after{ content:'/'; margin-left: 28px; color: var(--red); }
+
+  /* ---------- SECTION LABEL ---------- */
+  .section-label{
+    display:flex; align-items:center; gap:14px;
+    font-size: 12px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.12em;
+    margin-bottom: 48px;
+  }
+  .section-label .num{ color: var(--red); }
+  .section-label::after{ content:''; flex:1; height:1px; background: var(--line); }
+
+  section{ padding: 110px 0; }
+
+  /* ---------- SOBRE MI ---------- */
+  .about{ background: var(--bg-alt); border-bottom: 1px solid var(--line); }
+  .about-grid{
+    display:grid; grid-template-columns: 1fr; gap: 48px;
+  }
+  @media(min-width:860px){ .about-grid{ grid-template-columns: 1.1fr 0.9fr; gap: 80px; } }
+  .about-name{ font-size: clamp(34px,5vw,56px); margin-bottom: 20px; }
+  .about-text{ font-size: 18px; color: var(--ink-dim); max-width: 46ch; margin-bottom: 36px; }
+  .roles{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom: 40px; }
+  .role-tag{
+    border:1px solid var(--line); padding: 8px 16px; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink);
+  }
+  .contact-list{ display:flex; flex-direction:column; gap: 14px; font-size: 15px; }
+  .contact-list a{ border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .contact-list a:hover{ border-color: var(--red); }
+  .contact-list .k{ color: var(--ink-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; display:block; margin-bottom: 2px; }
+
+  .portrait{
+    aspect-ratio: 4/5; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px;
+    color: var(--ink-dim); font-size: 12px; text-align:center; padding: 24px;
+    background:
+      repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(237,234,226,0.03) 10px, rgba(237,234,226,0.03) 11px);
+  }
+  .portrait .tc{ font-size: 11px; color: var(--red); }
+
+  /* ---------- WORK CATEGORIES ---------- */
+  .cat-grid{ display:grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border:1px solid var(--line); }
+  @media(min-width:760px){ .cat-grid{ grid-template-columns: 1fr 1fr; } }
+  .cat{
+    background: var(--bg); padding: 40px 36px; position:relative;
+    transition: background .25s;
+  }
+  .cat:hover{ background: var(--bg-alt); }
+  .cat .cat-num{ font-family:'JetBrains Mono'; color: var(--red); font-size: 12px; display:block; margin-bottom: 18px; }
+  .cat h3{ font-size: 26px; margin-bottom: 10px; }
+  .cat p{ color: var(--ink-dim); font-size: 14px; max-width: 40ch; }
+  .cat .cat-projects{ margin-top: 20px; display:flex; flex-direction:column; gap:6px; }
+  .cat .cat-projects span{ font-size: 13px; color: var(--ink); opacity:.75; }
+  .cat .cat-projects span .yr{ color: var(--ink-dim); margin-left: 6px; }
+
+  /* ---------- CORTOMETRAJES ---------- */
+  .films{ display:flex; flex-direction:column; }
+  .film-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding: 26px 0; border-bottom: 1px solid var(--line);
+    gap: 20px; flex-wrap: wrap;
+  }
+  .film-row .title{ font-family:'Anton'; font-size: clamp(22px,3vw,32px); }
+  .film-row .meta{ color: var(--ink-dim); font-size: 13px; text-align:right; }
+  .film-row .meta .dir{ color: var(--ink); }
+
+  /* ---------- CV ---------- */
+  .cv-grid{ display:grid; grid-template-columns: 1fr; gap: 60px; }
+  @media(min-width:760px){ .cv-grid{ grid-template-columns: 1fr 1fr; } }
+  .cv-block h4{ font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--red); margin-bottom: 22px; }
+  .cv-item{ margin-bottom: 20px; padding-bottom:16px; border-bottom: 1px solid var(--line); }
+  .cv-item .top{ display:flex; justify-content:space-between; gap: 12px; font-size:15px; }
+  .cv-item .top .yr{ color: var(--ink-dim); font-family:'JetBrains Mono'; font-size: 12px; white-space:nowrap; }
+  .cv-item .sub{ color: var(--ink-dim); font-size: 13px; margin-top: 4px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{ font-size: 12px; border:1px solid var(--line); padding: 6px 12px; color: var(--ink-dim); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding: 90px 0 40px; border-top: 1px solid var(--line); background: var(--bg-alt);
+  }
+  .foot-cta{ font-size: clamp(30px,6vw,64px); margin-bottom: 40px; max-width: 16ch; }
+  .foot-cta a{ color: var(--red); }
+  .foot-row{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; color: var(--ink-dim); font-size: 13px; }
+
+  .reveal{ opacity:0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="mark">C.ACOSTA</span>
+  <span class="tc mono" id="clock">00:00:00:00</span>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-frame"></div>
+  <span class="hero-corner tl mono">CARACOL FILMS<br>LIMA, PERÚ</span>
+  <span class="hero-corner tr mono">REC ●<br>2026</span>
+  <div class="hero-body">
+    <div class="hero-year mono">2026 — PORTAFOLIO</div>
+    <h1 class="hero-title">CARLOS<br>ACOSTA</h1>
+    <div class="hero-sub">
+      <span>Realizador Audiovisual</span>
+      <span>Fotógrafo Profesional</span>
+      <span>Editor de Video</span>
+    </div>
+  </div>
+</header>
+
+<!-- SOBRE MI -->
+<section class="about">
+  <div class="wrap">
+    <div class="section-label"><span class="num mono">00</span><span>Sobre mí</span></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <h2 class="about-name">Cuento historias<br>que se sienten<br>reales.</h2>
+        <p class="about-text">Soy realizador audiovisual y fotógrafo, y me apasiona contar historias que generen emociones reales. El compromiso, la creatividad y el trabajo en equipo son valores que me definen, siempre dispuesto a aprender y dar lo mejor en cada proyecto.</p>
+        <div class="roles">
+          <span class="role-tag">Realizador Audiovisual</span>
+          <span class="role-tag">Fotógrafo Profesional</span>
+          <span class="role-tag">Editor de Video</span>
+        </div>
+        <div class="contact-list">
+          <a href="tel:+51905439623"><span class="k">Teléfono</span>+51 905 439 623</a>
+          <a href="mailto:carlos.acosta.ayala@outlook.com"><span class="k">Correo</span>carlos.acosta.ayala@outlook.com</a>
+          <span><span class="k">Ubicación</span>Cercado de Lima, Lima, Perú</span>
+          <a href="https://instagram.com/caracol.films" target="_blank"><span class="k">Instagram</span>@caracol.films</a>
+        </div>
+      </div>
+      <div class="reveal portrait">
+        <span>[ FOTO DE PERFIL ]</span>
+        <span class="tc mono">reemplazar por retrato real</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIAS -->
+<section>
+  <div class="wrap">
+    <div class="section-label"><span class="num mono">01</span><span>Fotografía</span></div>
+    <div class="cat-grid reveal">
+      <div class="cat">
+        <span class="cat-num mono">01 / 06</span>
+        <h3>Sesiones &amp; Retratos</h3>
+        <p>Retrato dirigido, luz de estudio y locación.</p>
+        <div class="cat-projects">
+          <span>Antes de Conocerte<span class="yr">2026</span></span>
+          <span>Compañeros de Ruta<span class="yr">2025</span></span>
+          <span>Luciana Lecca<span class="yr">2024</span></span>
+          <span>Mi Mejor Compañía<span class="yr">2024</span></span>
+        </div>
+      </div>
+      <div class="cat">
+        <span class="cat-num mono">02 / 06</span>
+        <h3>Fotografía Deportiva</h3>
+        <p>Judo y competencias universitarias — cuerpo, tensión, instante.</p>
+        <div class="cat-projects">
+          <span>Campeonato Nacional de Judo<span class="yr">2026</span></span>
+          <span>Campeonato Universitario Fedup · UPC<span class="yr">2025</span></span>
+        </div>
+      </div>
+      <div class="cat">
+        <span class="cat-num mono">03 / 06</span>
+        <h3>Fotografía Documental</h3>
+        <p>Observación paciente del lado humano detrás de la rutina.</p>
+        <div class="cat-projects">
+          <span>La Internacional 14<span class="yr">2023</span></span>
+          <span>Amor Felino<span class="yr">2023</span></span>
+        </div>
+      </div>
+      <div class="cat">
+        <span class="cat-num mono">04 / 06</span>
+        <h3>Fotografía Urbana &amp; Viajes</h3>
+        <p>Ciudad, tradición y paisaje en movimiento.</p>
+        <div class="cat-projects">
+          <span>Tarapoto, Perú<span class="yr">2026</span></span>
+          <span>El Señor de los Milagros<span class="yr">2025</span></span>
+          <span>Puerto de Chorrillos<span class="yr">2025</span></span>
+        </div>
+      </div>
+      <div class="cat">
+        <span class="cat-num mono">05 / 06</span>
+        <h3>Fotografía Comercial</h3>
+        <p>Producto y marca con dirección de arte propia.</p>
+        <div class="cat-projects">
+          <span>Fotografía Publicitaria<span class="yr">—</span></span>
+        </div>
+      </div>
+      <div class="cat">
+        <span class="cat-num mono">06 / 06</span>
+        <h3>Kaizen</h3>
+        <p>Contenido digital para Club Kaizen — grilla, guion y edición.</p>
+        <div class="cat-projects">
+          <span>Asociación Deportiva Club Kaizen<span class="yr">2024–25</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORTOMETRAJES -->
+<section class="about">
+  <div class="wrap">
+    <div class="section-label"><span class="num mono">02</span><span>Proyectos Audiovisuales</span></div>
+    <div class="films reveal">
+      <div class="film-row">
+        <span class="title">Compañía</span>
+        <span class="meta mono">2024 — <span class="dir">Dir. Anthony Torres</span><br>Asistente de Cámara / Edición</span>
+      </div>
+      <div class="film-row">
+        <span class="title">El Padrino</span>
+        <span class="meta mono">2024 — <span class="dir">Dir. Magacha Vilca</span><br>Producción</span>
+      </div>
+      <div class="film-row">
+        <span class="title">La distancia entre los dos</span>
+        <span class="meta mono">2024 — <span class="dir">Dir. Blas Lafferranderie</span><br>Dirección de Fotografía</span>
+      </div>
+      <div class="film-row">
+        <span class="title">Nostalgia</span>
+        <span class="meta mono">2024–2025 — <span class="dir">Dir. Carlos Acosta / Magacha Vilca</span><br>Dirección y Guión · Fotografía · Edición · Cámara</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section>
+  <div class="wrap">
+    <div class="section-label"><span class="num mono">03</span><span>Currículum</span></div>
+    <div class="cv-grid reveal">
+      <div>
+        <div class="cv-block">
+          <h4>Educación</h4>
+          <div class="cv-item">
+            <div class="top"><span>Universidad Peruana de Ciencias Aplicadas</span><span class="yr">2022–Act.</span></div>
+            <div class="sub">Comunicación Audiovisual y Medios Interactivos</div>
+          </div>
+          <div class="cv-item">
+            <div class="top"><span>University of Virginia</span><span class="yr">2025</span></div>
+            <div class="sub">Digital Product Management</div>
+          </div>
+          <div class="cv-item">
+            <div class="top"><span>Tecnológico de Monterrey</span><span class="yr">2022–Act.</span></div>
+            <div class="sub">Planificación y Estrategia de Marketing Digital</div>
+          </div>
+          <div class="cv-item">
+            <div class="top"><span>Tecnológico de Monterrey</span><span class="yr">2025</span></div>
+            <div class="sub">Gestión de Marca</div>
+          </div>
+        </div>
+        <div class="cv-block" style="margin-top:48px;">
+          <h4>Idiomas</h4>
+          <div class="chip-row">
+            <span class="chip">Español — Nativo</span>
+            <span class="chip">Inglés — Nivel 3 / B1</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="cv-block">
+          <h4>Experiencia</h4>
+          <div class="cv-item">
+            <div class="top"><span>Creador de Contenido y Asist. de Producción</span><span class="yr">2024–25</span></div>
+            <div class="sub">Asociación Deportiva Club Kaizen — grabación, edición y publicación de contenido para Instagram; fotografía de eventos y piezas gráficas institucionales.</div>
+          </div>
+        </div>
+        <div class="cv-block" style="margin-top:48px;">
+          <h4>Software</h4>
+          <div class="chip-row">
+            <span class="chip">Premiere Pro</span>
+            <span class="chip">DaVinci Resolve</span>
+            <span class="chip">After Effects</span>
+            <span class="chip">Photoshop</span>
+            <span class="chip">Lightroom</span>
+            <span class="chip">Illustrator</span>
+            <span class="chip">InDesign</span>
+            <span class="chip">Cap Cut</span>
+            <span class="chip">Blender</span>
+            <span class="chip">Canva</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="section-label"><span class="num mono">04</span><span>Contacto</span></div>
+    <h2 class="foot-cta reveal">¿Trabajamos en tu próxima historia? <a href="mailto:carlos.acosta.ayala@outlook.com">Escríbeme →</a></h2>
+    <div class="foot-row">
+      <span>+51 905 439 623</span>
+      <span>Cercado de Lima, Lima, Perú</span>
+      <span>@caracol.films</span>
+      <span class="mono">© 2026 Carlos Acosta</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // reloj timecode ambiental
+  const clock = document.getElementById('clock');
+  let f = 0;
+  setInterval(() => {
+    f++;
+    const s = Math.floor(f/24);
+    const hh = String(Math.floor(s/3600)).padStart(2,'0');
+    const mm = String(Math.floor((s%3600)/60)).padStart(2,'0');
+    const ss = String(s%60).padStart(2,'0');
+    const ff = String(f%24).padStart(2,'0');
+    clock.textContent = `${hh}:${mm}:${ss}:${ff}`;
+  }, 1000/24);
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
